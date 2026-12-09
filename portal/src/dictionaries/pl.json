@@ -1,0 +1,79 @@
+{
+  "meta": {
+    "title": "Używane żurawie, maszyny do recyklingu i maszyny budowlane na sprzedaż",
+    "description": "Żurawie wieżowe i samojezdne, rozdrabniacze, rębaki, maszyny do obróbki metalu i maszyny budowlane na sprzedaż w całej Europie. Sprawdzone maszyny, bezpośredni kontakt ze sprzedawcą."
+  },
+  "nav": {
+    "categories": "Kategorie",
+    "allMachines": "Wszystkie maszyny",
+    "contact": "Kontakt",
+    "language": "Język"
+  },
+  "home": {
+    "eyebrow": "Giełda maszyn",
+    "title": "Żurawie i ciężkie maszyny gotowe do pracy",
+    "lead": "Żurawie wieżowe i samojezdne, rozdrabniacze, rębaki, maszyny do obróbki metalu i maszyny budowlane. Sprawdzone przez specjalistów, z dostawą w całej Europie.",
+    "browse": "Przeglądaj maszyny",
+    "categoriesTitle": "Kategorie maszyn",
+    "featuredTitle": "Najnowsze maszyny",
+    "machines": {
+      "one": "maszyna",
+      "few": "maszyny",
+      "many": "maszyn",
+      "other": "maszyny"
+    }
+  },
+  "listing": {
+    "year": "Rok produkcji",
+    "hours": "Motogodziny",
+    "condition": "Stan",
+    "location": "Lokalizacja",
+    "brand": "Marka",
+    "model": "Model",
+    "price": "Cena",
+    "priceOnRequest": "Cena na zapytanie",
+    "negotiable": "do negocjacji",
+    "vatIncluded": "brutto",
+    "vatExcluded": "netto",
+    "specs": "Dane techniczne",
+    "description": "Opis",
+    "seller": "Sprzedawca",
+    "contactSeller": "Zapytaj o tę maszynę",
+    "call": "Zadzwoń",
+    "whatsapp": "WhatsApp",
+    "email": "E-mail",
+    "listingNo": "Nr ogłoszenia",
+    "noImage": "Zdjęcia wkrótce",
+    "empty": "W tej kategorii nie ma jeszcze maszyn. Zapytaj nas, często mamy maszyny spoza ogłoszeń.",
+    "conditions": {
+      "NEW": "Nowa",
+      "USED": "Używana",
+      "REFURBISHED": "Po remoncie",
+      "FOR_PARTS": "Na części"
+    },
+    "statuses": {
+      "ACTIVE": "Dostępna",
+      "RESERVED": "Zarezerwowana",
+      "SOLD": "Sprzedana",
+      "DRAFT": "Szkic",
+      "ARCHIVED": "Archiwum"
+    },
+    "soldNotice": "Ta maszyna została sprzedana. Zobacz podobne maszyny poniżej albo skontaktuj się z nami.",
+    "attributes": {
+      "maxLoadKg": "Udźwig maks.",
+      "tipLoadKg": "Udźwig na końcu wysięgnika",
+      "jibLengthM": "Długość wysięgnika",
+      "hookHeightM": "Wysokość pod hakiem",
+      "powerKw": "Moc silnika",
+      "weightKg": "Masa",
+      "throughputTph": "Wydajność",
+      "maxDiameterCm": "Maks. średnica drewna",
+      "drive": "Napęd",
+      "chassis": "Podwozie"
+    }
+  },
+  "footer": {
+    "about": "Maszyny do recyklingu, leśnictwa, obróbki metalu i budownictwa oraz żurawie wszystkich typów. Prowadzi GEP Poland.",
+    "rights": "Wszelkie prawa zastrzeżone."
+  }
+}

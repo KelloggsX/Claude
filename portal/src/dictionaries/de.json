@@ -1,0 +1,77 @@
+{
+  "meta": {
+    "title": "Gebrauchte Krane, Recycling- und Baumaschinen zu verkaufen",
+    "description": "Turmdrehkrane, Mobilkrane, Zerkleinerer, Holzhacker, Metallbearbeitungs- und Baumaschinen in ganz Europa zu verkaufen. Geprüfte Maschinen, direkter Kontakt zum Verkäufer."
+  },
+  "nav": {
+    "categories": "Kategorien",
+    "allMachines": "Alle Maschinen",
+    "contact": "Kontakt",
+    "language": "Sprache"
+  },
+  "home": {
+    "eyebrow": "Maschinenbörse",
+    "title": "Krane und schwere Maschinen, sofort einsatzbereit",
+    "lead": "Turmdrehkrane, Mobilkrane, Zerkleinerer, Holzhacker, Metallbearbeitungs- und Baumaschinen. Von Fachleuten geprüft, Lieferung in ganz Europa.",
+    "browse": "Maschinen ansehen",
+    "categoriesTitle": "Maschinenkategorien",
+    "featuredTitle": "Neueste Maschinen",
+    "machines": {
+      "one": "Maschine",
+      "other": "Maschinen"
+    }
+  },
+  "listing": {
+    "year": "Baujahr",
+    "hours": "Betriebsstunden",
+    "condition": "Zustand",
+    "location": "Standort",
+    "brand": "Marke",
+    "model": "Modell",
+    "price": "Preis",
+    "priceOnRequest": "Preis auf Anfrage",
+    "negotiable": "verhandelbar",
+    "vatIncluded": "inkl. MwSt.",
+    "vatExcluded": "zzgl. MwSt.",
+    "specs": "Technische Daten",
+    "description": "Beschreibung",
+    "seller": "Verkäufer",
+    "contactSeller": "Anfrage zu dieser Maschine",
+    "call": "Anrufen",
+    "whatsapp": "WhatsApp",
+    "email": "E-Mail",
+    "listingNo": "Inserat-Nr.",
+    "noImage": "Fotos folgen",
+    "empty": "In dieser Kategorie gibt es noch keine Maschinen. Fragen Sie uns, wir haben oft nicht inserierte Maschinen.",
+    "conditions": {
+      "NEW": "Neu",
+      "USED": "Gebraucht",
+      "REFURBISHED": "Überholt",
+      "FOR_PARTS": "Für Ersatzteile"
+    },
+    "statuses": {
+      "ACTIVE": "Verfügbar",
+      "RESERVED": "Reserviert",
+      "SOLD": "Verkauft",
+      "DRAFT": "Entwurf",
+      "ARCHIVED": "Archiviert"
+    },
+    "soldNotice": "Diese Maschine wurde verkauft. Ähnliche Maschinen finden Sie unten, oder kontaktieren Sie uns.",
+    "attributes": {
+      "maxLoadKg": "Max. Tragfähigkeit",
+      "tipLoadKg": "Tragfähigkeit an der Auslegerspitze",
+      "jibLengthM": "Auslegerlänge",
+      "hookHeightM": "Hakenhöhe",
+      "powerKw": "Motorleistung",
+      "weightKg": "Gewicht",
+      "throughputTph": "Durchsatz",
+      "maxDiameterCm": "Max. Stammdurchmesser",
+      "drive": "Antrieb",
+      "chassis": "Fahrgestell"
+    }
+  },
+  "footer": {
+    "about": "Maschinen für Recycling, Forstwirtschaft, Metallbearbeitung und Bau sowie Krane aller Art. Betrieben von GEP Poland.",
+    "rights": "Alle Rechte vorbehalten."
+  }
+}
