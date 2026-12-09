@@ -1,0 +1,77 @@
+{
+  "meta": {
+    "title": "Used cranes, recycling and construction machinery for sale",
+    "description": "Tower cranes, mobile cranes, shredders, wood chippers, metalworking and construction machinery for sale across Europe. Inspected machines, direct contact with the seller."
+  },
+  "nav": {
+    "categories": "Categories",
+    "allMachines": "All machines",
+    "contact": "Contact",
+    "language": "Language"
+  },
+  "home": {
+    "eyebrow": "Machinery marketplace",
+    "title": "Cranes and heavy machinery, ready to work",
+    "lead": "Tower cranes, mobile cranes, shredders, chippers, metalworking and construction machines. Checked by specialists, delivered across Europe.",
+    "browse": "Browse machines",
+    "categoriesTitle": "Machine categories",
+    "featuredTitle": "Latest machines",
+    "machines": {
+      "one": "machine",
+      "other": "machines"
+    }
+  },
+  "listing": {
+    "year": "Year",
+    "hours": "Operating hours",
+    "condition": "Condition",
+    "location": "Location",
+    "brand": "Brand",
+    "model": "Model",
+    "price": "Price",
+    "priceOnRequest": "Price on request",
+    "negotiable": "negotiable",
+    "vatIncluded": "incl. VAT",
+    "vatExcluded": "excl. VAT",
+    "specs": "Technical data",
+    "description": "Description",
+    "seller": "Seller",
+    "contactSeller": "Ask about this machine",
+    "call": "Call",
+    "whatsapp": "WhatsApp",
+    "email": "E-mail",
+    "listingNo": "Listing no.",
+    "noImage": "Photos coming soon",
+    "empty": "No machines in this category yet. Ask us, we often have machines that are not listed.",
+    "conditions": {
+      "NEW": "New",
+      "USED": "Used",
+      "REFURBISHED": "Refurbished",
+      "FOR_PARTS": "For parts"
+    },
+    "statuses": {
+      "ACTIVE": "Available",
+      "RESERVED": "Reserved",
+      "SOLD": "Sold",
+      "DRAFT": "Draft",
+      "ARCHIVED": "Archived"
+    },
+    "soldNotice": "This machine has been sold. See similar machines below or contact us.",
+    "attributes": {
+      "maxLoadKg": "Max. load",
+      "tipLoadKg": "Load at jib tip",
+      "jibLengthM": "Jib length",
+      "hookHeightM": "Hook height",
+      "powerKw": "Engine power",
+      "weightKg": "Weight",
+      "throughputTph": "Throughput",
+      "maxDiameterCm": "Max. log diameter",
+      "drive": "Drive",
+      "chassis": "Chassis"
+    }
+  },
+  "footer": {
+    "about": "Machinery for recycling, forestry, metalworking and construction, and every type of crane. Operated by GEP Poland.",
+    "rights": "All rights reserved."
+  }
+}
