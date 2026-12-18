@@ -25,6 +25,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Pomija pliki Next.js, API, sitemapę, robots.txt, manifest i pliki z rozszerzeniem
-  matcher: ["/((?!_next|api|sitemap.xml|robots.txt|manifest.webmanifest|.*\\.[\\w]+$).*)"],
+  // Pomija pliki Next.js, API, panel /admin, zdjęcia /media, sitemapę, robots.txt, manifest i pliki z rozszerzeniem
+  matcher: ["/((?!_next|api|admin|media|sitemap.xml|robots.txt|manifest.webmanifest|.*\\.[\\w]+$).*)"],
 };

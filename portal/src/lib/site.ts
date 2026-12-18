@@ -2,7 +2,8 @@ import { locales, type Locale } from "./i18n";
 
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
 
-export const siteName = "GEP Machinery";
+// Nazwa portalu: zmiana przez zmienną NEXT_PUBLIC_SITE_NAME (bez zmiany kodu)
+export const siteName = process.env.NEXT_PUBLIC_SITE_NAME ?? "Machinora";
 
 export function absoluteUrl(path: string) {
   return `${siteUrl}${path.startsWith("/") ? path : `/${path}`}`;

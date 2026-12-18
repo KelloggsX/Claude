@@ -189,7 +189,9 @@ async function main() {
     },
   });
 
-  // Przykładowe ogłoszenia tworzymy tylko w pustej bazie
+  // Przykładowe ogłoszenia tylko na życzenie (SEED_SAMPLE_LISTINGS=1) i tylko w pustej bazie.
+  // Na serwerze produkcyjnym ich nie tworzymy.
+  if (process.env.SEED_SAMPLE_LISTINGS !== "1") return;
   if ((await db.listing.count()) > 0) return;
 
   for (const [i, item] of sampleListings.entries()) {

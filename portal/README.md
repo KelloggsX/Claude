@@ -1,4 +1,4 @@
-# Portal maszyn (GEP Machinery — nazwa robocza)
+# Portal maszyn (Machinora — nazwa robocza)
 
 Wielojęzyczny portal ogłoszeń maszyn: żurawie wszystkich typów, maszyny do recyklingu, rębaki,
 maszyny do obróbki metalu, maszyny budowlane oraz części. Na start ogłoszenia wystawia tylko
@@ -20,12 +20,26 @@ Wymagany Node.js 22+ i PostgreSQL 16+.
 
 ```bash
 cd portal
-cp .env.example .env          # uzupełnij DATABASE_URL
+cp .env.example .env          # uzupełnij DATABASE_URL, ADMIN_PASSWORD, AUTH_SECRET
 npm install                   # generuje też klienta Prisma
 npm run db:migrate            # tworzy tabele
-npm run db:seed               # kategorie EN/PL/DE + 5 PRZYKŁADOWYCH ogłoszeń
-npm run dev                   # http://localhost:3000
+npm run db:seed               # kategorie EN/PL/DE (+ 5 przykładowych ogłoszeń przy SEED_SAMPLE_LISTINGS=1)
+npm run dev                   # http://localhost:3000, panel: http://localhost:3000/admin
 ```
+
+## Panel /admin
+
+Logowanie jednym hasłem (`ADMIN_PASSWORD`), sesja w podpisanym ciasteczku na 30 dni. Działa jak aplikacja
+na telefonie (manifest PWA): lista ogłoszeń, dodawanie i edycja ze zdjęciami (zmniejszane w przeglądarce do
+2000 px, zapisywane w `UPLOAD_DIR`, serwowane przez `/media/...`), status (szkic, aktywne, rezerwacja,
+sprzedane, archiwum), dane kontaktowe firmy, opcjonalne tłumaczenie PL → EN/DE przez DeepL (`DEEPL_API_KEY`).
+Po zapisie cache katalogu jest odświeżany od razu.
+
+## Wdrożenie
+
+`Dockerfile` + `docker-compose.yml` (aplikacja + PostgreSQL 16, trwałe wolumeny na bazę i zdjęcia) dla
+Coolify na serwerze Hetzner. Build Next.js robi się przy starcie kontenera (`docker-entrypoint.sh`), bo
+prerenderowanie potrzebuje bazy. Instrukcja dla właściciela: [WDROZENIE.md](WDROZENIE.md).
 
 Build produkcyjny (`npm run build`) potrzebuje działającej bazy, bo prerenderuje strony
 kategorii i ogłoszeń.
@@ -50,7 +64,7 @@ Parametry techniczne zależne od kategorii (udźwig, wysięg, moc...) leżą w p
 
 ## Następne kroki
 
-1. Panel `/admin` jako PWA: logowanie, dodawanie i edycja ogłoszeń z telefonu, zdjęcia do Cloudflare R2.
-2. Tłumaczenie opisu jednym przyciskiem (PL → EN/DE) i skrzynka zapytań od kupców.
+1. Formularz zapytania od kupca i skrzynka zapytań w panelu.
+2. Zdjęcia w Cloudflare R2 zamiast dysku serwera (przy większej liczbie ogłoszeń).
 3. Filtry (marka, rok, cena, motogodziny) i wyszukiwarka.
-4. Przekierowania 301 starych slugów w `proxy.ts` oraz wdrożenie na serwer (Hetzner + Coolify).
+4. Przekierowania 301 starych slugów w `proxy.ts`.

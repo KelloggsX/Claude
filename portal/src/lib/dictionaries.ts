@@ -13,7 +13,7 @@ export type Dictionary = Awaited<ReturnType<(typeof dictionaries)["en"]>>;
 /** Aktualny język z adresu URL (/en, /pl, /de). */
 export async function getLocale(): Promise<Locale> {
   const value = await lang();
-  if (!isLocale(value)) notFound();
+  if (!value || !isLocale(value)) notFound();
   return value;
 }
 
