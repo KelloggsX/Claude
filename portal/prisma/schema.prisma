@@ -1,0 +1,216 @@
+// Schemat bazy portalu maszyn.
+// Zasada: ogłoszenie należy do sprzedawcy (Seller), nie do użytkownika.
+// W MVP istnieje jeden sprzedawca (GEP Poland); kolejni to nowe rekordy Seller.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Locale {
+  en
+  pl
+  de
+}
+
+enum UserRole {
+  ADMIN // administrator całego portalu
+  SELLER // konto sprzedawcy (faza 2)
+}
+
+enum SellerMemberRole {
+  OWNER
+  EDITOR
+}
+
+enum SellerStatus {
+  PENDING
+  VERIFIED
+  SUSPENDED
+}
+
+enum ListingStatus {
+  DRAFT
+  ACTIVE
+  RESERVED
+  SOLD
+  ARCHIVED
+}
+
+enum Condition {
+  NEW
+  USED
+  REFURBISHED
+  FOR_PARTS
+}
+
+enum PriceType {
+  FIXED
+  NEGOTIABLE
+  ON_REQUEST
+}
+
+enum TranslationSource {
+  MANUAL
+  MACHINE
+}
+
+model User {
+  id        String         @id @default(cuid())
+  email     String         @unique
+  name      String?
+  locale    Locale         @default(pl)
+  role      UserRole       @default(SELLER)
+  sellers   SellerMember[]
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+}
+
+model Seller {
+  id          String         @id @default(cuid())
+  slug        String         @unique
+  name        String
+  countryCode String         @db.Char(2)
+  city        String?
+  vatId       String?
+  phone       String?
+  whatsapp    String?
+  email       String?
+  website     String?
+  logoKey     String?
+  status      SellerStatus   @default(PENDING)
+  members     SellerMember[]
+  listings    Listing[]
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+}
+
+model SellerMember {
+  user     User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId   String
+  seller   Seller           @relation(fields: [sellerId], references: [id], onDelete: Cascade)
+  sellerId String
+  role     SellerMemberRole @default(EDITOR)
+
+  @@id([userId, sellerId])
+}
+
+model Category {
+  id           String                @id @default(cuid())
+  key          String                @unique // stały identyfikator, np. "tower-cranes"
+  parent       Category?             @relation("CategoryTree", fields: [parentId], references: [id])
+  parentId     String?
+  children     Category[]            @relation("CategoryTree")
+  sortOrder    Int                   @default(0)
+  // Lista parametrów technicznych dla tej kategorii, np. [{ key: "maxLoadKg", unit: "kg" }]
+  attributes   Json                  @default("[]")
+  translations CategoryTranslation[]
+  listings     Listing[]
+
+  @@index([parentId])
+}
+
+model CategoryTranslation {
+  category    Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  categoryId  String
+  locale      Locale
+  name        String
+  slug        String
+  description String?
+
+  @@id([categoryId, locale])
+  @@unique([locale, slug])
+}
+
+model Brand {
+  id       String    @id @default(cuid())
+  slug     String    @unique
+  name     String
+  listings Listing[]
+}
+
+model Listing {
+  id            String               @id @default(cuid())
+  number        Int                  @unique @default(autoincrement()) // publiczny numer ogłoszenia w URL
+  seller        Seller               @relation(fields: [sellerId], references: [id])
+  sellerId      String
+  category      Category             @relation(fields: [categoryId], references: [id])
+  categoryId    String
+  brand         Brand?               @relation(fields: [brandId], references: [id])
+  brandId       String?
+  model         String?
+  year          Int?
+  condition     Condition            @default(USED)
+  status        ListingStatus        @default(DRAFT)
+  priceType     PriceType            @default(FIXED)
+  priceAmount   Decimal?             @db.Decimal(12, 2)
+  currency      String               @default("EUR") @db.Char(3)
+  vatIncluded   Boolean              @default(false)
+  hoursUsed     Int? // motogodziny
+  countryCode   String               @db.Char(2)
+  city          String?
+  latitude      Float?
+  longitude     Float?
+  // Parametry zależne od kategorii (udźwig, wysięg, moc, waga...)
+  attributes    Json                 @default("{}")
+  featured      Boolean              @default(false)
+  publishedAt   DateTime?
+  soldAt        DateTime?
+  translations  ListingTranslation[]
+  images        ListingImage[]
+  inquiries     Inquiry[]
+  createdAt     DateTime             @default(now())
+  updatedAt     DateTime             @updatedAt
+
+  @@index([status, categoryId])
+  @@index([sellerId, status])
+  @@index([brandId])
+}
+
+model ListingTranslation {
+  listing     Listing           @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  listingId   String
+  locale      Locale
+  title       String
+  slug        String
+  description String
+  source      TranslationSource @default(MANUAL)
+  updatedAt   DateTime          @updatedAt
+
+  @@id([listingId, locale])
+}
+
+model ListingImage {
+  id        String  @id @default(cuid())
+  listing   Listing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  listingId String
+  // Klucz pliku w magazynie (Cloudflare R2) albo pełny URL w danych testowych
+  storageKey String
+  width     Int?
+  height    Int?
+  alt       String?
+  sortOrder Int     @default(0)
+
+  @@index([listingId, sortOrder])
+}
+
+model Inquiry {
+  id          String   @id @default(cuid())
+  listing     Listing? @relation(fields: [listingId], references: [id], onDelete: SetNull)
+  listingId   String?
+  name        String
+  email       String
+  phone       String?
+  countryCode String?  @db.Char(2)
+  company     String?
+  message     String
+  locale      Locale
+  handled     Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  @@index([listingId])
+}

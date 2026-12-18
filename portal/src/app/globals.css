@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+/* Paleta i typografia z projektu graficznego GEP Poland (GEP Poland Website.html) */
+@theme {
+  --color-navy-50: #f2f6fb;
+  --color-navy-100: #e3ecf6;
+  --color-navy-200: #bcd2e8;
+  --color-navy-300: #7fa3d1;
+  --color-navy-400: #3a6fb8;
+  --color-navy-500: #1f4e96;
+  --color-navy-600: #173a73;
+  --color-navy-700: #102a56;
+  --color-navy-800: #0e2342;
+  --color-navy-900: #0a1a33;
+  --color-navy-950: #06122a;
+
+  --color-steel-50: #f7f9fb;
+  --color-steel-100: #eff2f5;
+  --color-steel-200: #e1e6eb;
+  --color-steel-300: #c3cbd4;
+  --color-steel-400: #97a1ad;
+  --color-steel-500: #6b7480;
+  --color-steel-600: #545c66;
+  --color-steel-700: #3a4047;
+  --color-steel-800: #24292f;
+  --color-steel-900: #16191d;
+
+  --color-amber: #f4b400;
+  --color-amber-dark: #c98e00;
+  --color-hazard: #e0531c;
+  --color-success: #1f8a4c;
+  --color-success-bg: #e6f4ec;
+  --color-warning: #c77700;
+  --color-warning-bg: #fcf1dd;
+  --color-danger: #c0392b;
+  --color-danger-bg: #fbe9e7;
+
+  --font-sans: var(--font-plex-sans), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-archivo), "Arial Narrow", system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  --shadow-sm: 0 1px 3px rgba(10, 26, 51, 0.08), 0 1px 2px rgba(10, 26, 51, 0.06);
+  --shadow-md: 0 4px 12px rgba(10, 26, 51, 0.1);
+  --shadow-lg: 0 12px 28px rgba(10, 26, 51, 0.14);
+}
+
+/* Style bazowe w warstwie base, żeby klasy Tailwind (np. text-white) mogły je nadpisać */
+@layer base {
+  body {
+    background: #fff;
+    color: var(--color-steel-800);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    color: var(--color-navy-900);
+    letter-spacing: -0.01em;
+  }
+}
